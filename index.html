@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Van 10 💖</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  text-align:center;
+}
+
+.section{
+  display:none;
+  height:100vh;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+}
+
+.show{
+  display:flex;
+}
+
+.pink{
+  background:#ffc0cb;
+}
+
+.white{
+  background:white;
+}
+
+button{
+  padding:12px 25px;
+  margin-top:20px;
+  font-size:18px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+.yes{
+  background:#ff4d88;
+  color:white;
+}
+
+.no{
+  background:gray;
+  color:white;
+}
+
+.note{
+  background:#ffe6f2;
+  padding:20px;
+  border-radius:12px;
+  width:85%;
+  max-width:500px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="section show white">
+  <h1>Hey Van 10 💖</h1>
+  <button onclick="goTo('page2')">Hi 😊</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="section pink">
+  <h2 id="sorryText"></h2>
+  <button onclick="goTo('page3')">Will you forgive me? 💔</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="section pink">
+  <h1>Will you forgive me? 🥺</h1>
+  <button class="yes" onclick="goTo('page4')">Yes 💕</button>
+  <button class="no" onclick="goTo('page2')">No 😢</button>
+</div>
+
+<!-- PAGE 4 -->
+<div id="page4" class="section white">
+  <h1>I LOVE YOU ❤️</h1>
+  <div class="note">
+    <p>
+      I am truly sorry.<br><br>
+      I can swear on my hardwork,<br>
+      my mom and dad’s life,<br>
+      my God — I did not lie to you.<br>
+      I never did in this thing.
+    </p>
+  </div>
+
+  <button onclick="showMore()">See More</button>
+
+  <div id="extra" style="display:none;">
+    <h2>Micchami Dukkadam 🙏🏻</h2>
+  </div>
+</div>
+
+<script>
+function goTo(page){
+  document.querySelectorAll(".section").forEach(function(sec){
+    sec.classList.remove("show");
+  });
+  document.getElementById(page).classList.add("show");
+}
+
+function showMore(){
+  document.getElementById("extra").style.display="block";
+}
+
+var text="";
+for(var i=0;i<100;i++){
+  text += "Sorry 💔 ";
+}
+document.getElementById("sorryText").innerText = text;
+</script>
+
+</body>
+</html>
